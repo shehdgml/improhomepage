@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IMPRO 오행심리상담협회</title>
+  <meta name="description" content="사람이 가장 아름답습니다 – IMPRO 오행심리상담협회 공식 홈페이지" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IMPRO 오행심리상담협회" />
+  <meta property="og:description" content="사람이 가장 아름답습니다 – IMPRO 오행심리상담협회 공식 홈페이지" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-1K8HhXk0t+xx" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --purple:#6f3cac; --purple-600:#5e2e9c; --purple-700:#4c2581; --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-700:#374151; --text:#222; --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:'Pretendard',system-ui,-apple-system,Segoe UI,Roboto,Arial,Apple SD Gothic Neo,'Noto Sans KR',sans-serif;color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .topbar{height:8px;background:var(--purple)}
+    /* Header */
+    header{border-bottom:1px solid var(--gray-200);}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .head{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;gap:10px;align-items:center}
+    .logo img{height:42px;width:auto}
+    nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:500}
+    .auth{display:flex;gap:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid var(--purple);color:#fff;background:var(--purple);font-weight:600}
+    .btn.outline{background:#fff;color:var(--purple)}
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero .image{height:360px;background:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,.35));z-index:0}
+    .hero .inner{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+    .brush{background:#fff8;backdrop-filter:blur(1.5px);padding:18px 26px;border-radius:22px;font-size:28px;font-weight:700;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+    /* Quick menu */
+    .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:-30px}
+    .quick .card{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+    .quick i{font-size:26px;color:var(--purple)}
+    .quick span{font-weight:600}
+    /* Intro tiles */
+    .grid-2{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;margin:40px 0}
+    .tile{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--gray-200)}
+    .tile .media{height:210px;overflow:hidden}
+    .tile .body{padding:18px}
+    .tile h3{margin:0 0 10px 0}
+    /* Board lists */
+    .boards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:10px 0 40px}
+    .board{background:#fff;border:1px solid var(--gray-200);border-radius:14px;overflow:hidden}
+    .board h4{margin:0;padding:14px 16px;background:var(--gray-100);border-bottom:1px solid var(--gray-200)}
+    .board ul{margin:0;padding:0;list-style:none}
+    .board li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--gray-100)}
+    .board li:first-child{border-top:0}
+    .board time{white-space:nowrap;color:#6b7280}
+    /* Banner */
+    .cta{margin:36px 0;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,var(--purple-700),var(--purple));color:#fff;display:flex;align-items:center}
+    .cta .left{flex:1;padding:26px}
+    .cta .right{flex:1;min-height:160px;background:url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
+    .cta h3{margin:0 0 6px 0;font-size:24px}
+    .cta .phone{font-size:28px;font-weight:800}
+    /* Partners */
+    .partners{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:center}
+    .partners .p{border:1px solid var(--gray-200);background:#fff;border-radius:12px;display:grid;place-items:center;height:84px;padding:10px}
+    /* Footer */
+    footer{margin-top:44px;background:#1f2937;color:#e5e7eb}
+    footer .wrap{padding:30px 20px}
+    .foot-top{display:flex;gap:28px;align-items:center}
+    .foot-bottom{margin-top:12px;font-size:14px;color:#9ca3af}
+    /* Responsive */
+    @media (max-width:1024px){
+      .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .grid-2{grid-template-columns:1fr;}
+      .boards{grid-template-columns:1fr 1fr}
+      .partners{grid-template-columns:repeat(4,1fr)}
+    }
+    @media (max-width:760px){
+      nav ul{display:none}
+      .hero .image{height:300px}
+      .brush{font-size:22px}
+      .quick{grid-template-columns:repeat(3,1fr)}
+      .boards{grid-template-columns:1fr}
+      .cta{flex-direction:column}
+      .cta .right{width:100%;min-height:120px}
+      .partners{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <header>
+    <div class="wrap head">
+      <a class="logo" href="#">
+        <!-- 로고 교체: /assets/logo.png -->
+        <img src="https://dummyimage.com/120x42/6f3cac/fff&text=IMPRO" alt="IMPRO 오행심리상담협회 로고" />
+        <strong>오행심리상담협회</strong>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <ul>
+          <li><a href="#about">협회소개</a></li>
+          <li><a href="#qual">자격 및 연수</a></li>
+          <li><a href="#apply">자격증 신청</a></li>
+          <li><a href="#board">공지사항</a></li>
+          <li><a href="#counsel">상담/문의</a></li>
+        </ul>
+      </nav>
+      <div class="auth">
+        <a class="btn outline" href="#login"><i class="fa-regular fa-user"></i>로그인</a>
+        <a class="btn" href="#join"><i class="fa-solid fa-user-plus"></i>회원가입</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="대표 이미지">
+    <div class="image" role="img" aria-label="상담 장면 배경 이미지"></div>
+    <div class="inner">
+      <div class="brush">사람이 가장 아름답습니다</div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- Quick Icons -->
+    <section class="quick" aria-label="바로가기">
+      <a class="card" href="#about" aria-label="협회소개">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>협회소개</span>
+      </a>
+      <a class="card" href="#counsel" aria-label="개인상담">
+        <i class="fa-solid fa-heart"></i>
+        <span>개인상담</span>
+      </a>
+      <a class="card" href="#qual" aria-label="자격/연수">
+        <i class="fa-solid fa-book"></i>
+        <span>자격/연수</span>
+      </a>
+      <a class="card" href="#apply" aria-label="자격증 신청">
+        <i class="fa-solid fa-id-card"></i>
+        <span>자격증 신청</span>
+      </a>
+      <a class="card" href="#resources" aria-label="자료실">
+        <i class="fa-solid fa-folder-open"></i>
+        <span>자료실</span>
+      </a>
+    </section>
+
+    <!-- Intro tiles -->
+    <section class="grid-2" id="about">
+      <article class="tile">
+        <div class="media"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" alt="협회 업무 이미지"/></div>
+        <div class="body">
+          <h3>협회소개</h3>
+          <p>IMPRO 오행심리상담협회는 오행 기반 심리상담과 교육을 통해 개인의 회복과 성장을 돕습니다. 지역/기관과 연계하여 전문 인력을 양성하고 다양한 공익 활동을 전개합니다.</p>
+          <p><a class="btn outline" href="#about-detail">자세히 보기</a></p>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="media"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="자유와 회복 이미지"/></div>
+        <div class="body">
+          <h3>치유와 회복의 여정</h3>
+          <p>과학적 프로세스와 전통 지혜의 조화로 삶의 균형을 되찾는 여정을 함께합니다.</p>
+          <p><a class="btn outline" href="#programs">프로그램 보기</a></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Boards -->
+    <section class="boards" id="board" aria-label="게시판 미리보기">
+      <div class="board" aria-labelledby="b1">
+        <h4 id="b1">공지사항</h4>
+        <ul>
+          <li><a href="#">[공지] 10기 전문가 과정 모집</a><time datetime="2025-09-01">2025.09.01</time></li>
+          <li><a href="#">하반기 세미나 일정 안내</a><time datetime="2025-08-18">2025.08.18</time></li>
+          <li><a href="#">개인정보 처리방침 개정</a><time datetime="2025-08-01">2025.08.01</time></li>
+          <li><a href="#">협회 소식 구독 안내</a><time datetime="2025-07-15">2025.07.15</time></li>
+        </ul>
+      </div>
+      <div class="board" aria-labelledby="b2">
+        <h4 id="b2">보도자료</h4>
+        <ul>
+          <li><a href="#">지역 평생교육센터와 업무협약 체결</a><time datetime="2025-08-28">2025.08.28</time></li>
+          <li><a href="#">기업 심리복지 컨설팅 론칭</a><time datetime="2025-08-05">2025.08.05</time></li>
+          <li><a href="#">청소년 정서지원 프로그램 성과</a><time datetime="2025-07-20">2025.07.20</time></li>
+          <li><a href="#">IMPRO 오행 연구 성과 발표</a><time datetime="2025-07-01">2025.07.01</time></li>
+        </ul>
+      </div>
+      <div class="board" aria-labelledby="b3">
+        <h4 id="b3">협회뉴스</h4>
+        <ul>
+          <li><a href="#">회원 인터뷰: 현장의 목소리</a><time datetime="2025-09-03">2025.09.03</time></li>
+          <li><a href="#">자격 갱신 Q&A</a><time datetime="2025-08-25">2025.08.25</time></li>
+          <li><a href="#">상담사 윤리 가이드 업데이트</a><time datetime="2025-08-10">2025.08.10</time></li>
+          <li><a href="#">교육 후기 모음</a><time datetime="2025-07-26">2025.07.26</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta" id="counsel" aria-label="상담안내">
+      <div class="left">
+        <h3>상담예약·문의</h3>
+        <p>상담은 사전 예약제로 운영됩니다. 전화 또는 온라인으로 문의해 주세요.</p>
+        <div class="phone"><i class="fa-solid fa-phone"></i> 02-584-8730</div>
+      </div>
+      <div class="right" role="img" aria-label="함께하는 사람들의 이미지"></div>
+    </section>
+
+    <!-- Partners -->
+    <section class="partners" aria-label="연계기관">
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+1" alt="파트너 1"/></div>
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+2" alt="파트너 2"/></div>
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+3" alt="파트너 3"/></div>
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+4" alt="파트너 4"/></div>
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+5" alt="파트너 5"/></div>
+      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+6" alt="파트너 6"/></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="https://dummyimage.com/110x36/6f3cac/ffffff&text=IMPRO" alt="IMPRO 푸터 로고"/>
+        <div>
+          <strong>IMPRO 오행심리상담협회</strong><br/>
+          (우) 00000 부산광역시 ○○구 ○○로 00, 3층 · 대표 000 · Tel. 02-584-8730
+        </div>
+      </div>
+      <div class="foot-bottom">© <span id="y"></span> IMPRO Ohaeng Psychology Counseling Association. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // 연도 자동
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
