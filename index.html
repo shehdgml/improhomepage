@@ -14,229 +14,471 @@
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-1K8HhXk0t+xx" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
-    :root{
-      --purple:#6f3cac; --purple-600:#5e2e9c; --purple-700:#4c2581; --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-700:#374151; --text:#222; --max:1200px;
+    :root {
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --text: #1f2937;
+      --max: 1200px;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;font-family:'Pretendard',system-ui,-apple-system,Segoe UI,Roboto,Arial,Apple SD Gothic Neo,'Noto Sans KR',sans-serif;color:var(--text);}
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .topbar{height:8px;background:var(--purple)}
-    /* Header */
-    header{border-bottom:1px solid var(--gray-200);}
-    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-    .head{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-    .logo{display:flex;gap:10px;align-items:center}
-    .logo img{height:42px;width:auto}
-    nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-    nav a{font-weight:500}
-    .auth{display:flex;gap:14px}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid var(--purple);color:#fff;background:var(--purple);font-weight:600}
-    .btn.outline{background:#fff;color:var(--purple)}
-    /* Hero */
-    .hero{position:relative;isolation:isolate}
-    .hero .image{height:360px;background:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
-    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,.35));z-index:0}
-    .hero .inner{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
-    .brush{background:#fff8;backdrop-filter:blur(1.5px);padding:18px 26px;border-radius:22px;font-size:28px;font-weight:700;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-    /* Quick menu */
-    .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:-30px}
-    .quick .card{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
-    .quick i{font-size:26px;color:var(--purple)}
-    .quick span{font-weight:600}
-    /* Intro tiles */
-    .grid-2{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;margin:40px 0}
-    .tile{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--gray-200)}
-    .tile .media{height:210px;overflow:hidden}
-    .tile .body{padding:18px}
-    .tile h3{margin:0 0 10px 0}
-    /* Board lists */
-    .boards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:10px 0 40px}
-    .board{background:#fff;border:1px solid var(--gray-200);border-radius:14px;overflow:hidden}
-    .board h4{margin:0;padding:14px 16px;background:var(--gray-100);border-bottom:1px solid var(--gray-200)}
-    .board ul{margin:0;padding:0;list-style:none}
-    .board li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--gray-100)}
-    .board li:first-child{border-top:0}
-    .board time{white-space:nowrap;color:#6b7280}
-    /* Banner */
-    .cta{margin:36px 0;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,var(--purple-700),var(--purple));color:#fff;display:flex;align-items:center}
-    .cta .left{flex:1;padding:26px}
-    .cta .right{flex:1;min-height:160px;background:url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
-    .cta h3{margin:0 0 6px 0;font-size:24px}
-    .cta .phone{font-size:28px;font-weight:800}
-    /* Partners */
-    .partners{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:center}
-    .partners .p{border:1px solid var(--gray-200);background:#fff;border-radius:12px;display:grid;place-items:center;height:84px;padding:10px}
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header (Sticky) */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-200);
+      z-index: 100;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .logo img { height: 36px; width: auto; }
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      font-weight: 500;
+      color: var(--gray-800);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--blue); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--navy-dark);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--blue-light) 0%, #ffffff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin: 0 0 24px 0;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--gray-700);
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* Section Shared */
+    section { padding: 100px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 0 0 16px 0;
+    }
+    .section-desc {
+      text-align: center;
+      font-size: 18px;
+      color: var(--gray-700);
+      margin: 0 0 60px 0;
+    }
+
+    /* Concept Section */
+    .bg-gray { background-color: var(--gray-50); }
+    .concept-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .concept-item {
+      flex: 1;
+      min-width: 150px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border: 1px solid var(--gray-100);
+    }
+    .concept-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px auto;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .concept-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px 0;
+    }
+    .concept-keyword {
+      font-size: 16px;
+      color: var(--gray-700);
+    }
+
+    /* Media Section */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .media-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border: 1px solid var(--gray-100);
+      transition: transform 0.3s;
+    }
+    .media-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    .media-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* Modules Section */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+    .module-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border: 1px solid var(--gray-100);
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .module-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.1);
+      transform: translateY(-4px);
+    }
+    .module-icon {
+      font-size: 40px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .module-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 0 0 12px 0;
+    }
+    .module-desc {
+      font-size: 18px;
+      color: var(--gray-700);
+      margin: 0;
+    }
+    .badge {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: var(--navy);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     /* Footer */
-    footer{margin-top:44px;background:#1f2937;color:#e5e7eb}
-    footer .wrap{padding:30px 20px}
-    .foot-top{display:flex;gap:28px;align-items:center}
-    .foot-bottom{margin-top:12px;font-size:14px;color:#9ca3af}
-    /* Responsive */
-    @media (max-width:1024px){
-      .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
-      .grid-2{grid-template-columns:1fr;}
-      .boards{grid-template-columns:1fr 1fr}
-      .partners{grid-template-columns:repeat(4,1fr)}
+    footer {
+      background: var(--gray-800);
+      color: var(--gray-200);
+      padding: 60px 0;
+      font-size: 15px;
     }
-    @media (max-width:760px){
-      nav ul{display:none}
-      .hero .image{height:300px}
-      .brush{font-size:22px}
-      .quick{grid-template-columns:repeat(3,1fr)}
-      .boards{grid-template-columns:1fr}
-      .cta{flex-direction:column}
-      .cta .right{width:100%;min-height:120px}
-      .partners{grid-template-columns:repeat(3,1fr)}
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-info {
+      color: #9ca3af;
+      line-height: 1.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { padding: 100px 20px; }
+      .hero-title { font-size: 32px; }
+      .concept-grid { flex-direction: column; }
+      .media-grid { grid-template-columns: 1fr; }
+      .modules-grid { grid-template-columns: 1fr; }
+      .module-card { padding: 30px; }
+      section { padding: 60px 0; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar"></div>
+
+  <!-- 1. Header (Sticky) -->
   <header>
     <div class="wrap head">
       <a class="logo" href="#">
-        <!-- 로고 교체: /assets/logo.png -->
-        <img src="https://dummyimage.com/120x42/6f3cac/fff&text=IMPRO" alt="IMPRO 오행심리상담협회 로고" />
-        <strong>오행심리상담협회</strong>
+        <img src="https://dummyimage.com/120x42/1e3a8a/fff&text=IMPRO" alt="IMPRO 로고" />
+        <span>IMPRO오행심리상담협회</span>
       </a>
       <nav aria-label="주요 메뉴">
         <ul>
-          <li><a href="#about">협회소개</a></li>
-          <li><a href="#qual">자격 및 연수</a></li>
-          <li><a href="#apply">자격증 신청</a></li>
-          <li><a href="#board">공지사항</a></li>
-          <li><a href="#counsel">상담/문의</a></li>
+          <li><a href="#test">진단하기</a></li>
+          <li><a href="#edu">교육과정</a></li>
+          <li><a href="#counsel">심리상담</a></li>
+          <li><a href="#sw">소프트웨어</a></li>
+          <li><a href="#cert">자격증</a></li>
         </ul>
       </nav>
-      <div class="auth">
-        <a class="btn outline" href="#login"><i class="fa-regular fa-user"></i>로그인</a>
-        <a class="btn" href="#join"><i class="fa-solid fa-user-plus"></i>회원가입</a>
-      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" aria-label="대표 이미지">
-    <div class="image" role="img" aria-label="상담 장면 배경 이미지"></div>
-    <div class="inner">
-      <div class="brush">사람이 가장 아름답습니다</div>
+  <!-- 2. Hero -->
+  <section class="hero" aria-label="메인 배너">
+    <div class="wrap">
+      <h1 class="hero-title">내 행동 뒤에 숨겨진 진짜 욕구,<br/>오행심리학으로 해답을 찾다</h1>
+      <p class="hero-subtitle">
+        단순한 성격 테스트가 아닙니다. 생년월일을 통해 나의 타고난 기질을 찾고,<br/>
+        IMPRO 5가지 유형으로 복잡했던 인간관계와 막막한 진로의 길을 발견하세요.
+      </p>
+      <a href="https://example.com/test" target="_blank" rel="noopener noreferrer" class="btn">
+        지금 3분 만에 나의 IMPRO유형 무료로 확인하기 <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </div>
   </section>
 
-  <main class="wrap">
-    <!-- Quick Icons -->
-    <section class="quick" aria-label="바로가기">
-      <a class="card" href="#about" aria-label="협회소개">
-        <i class="fa-solid fa-building-columns"></i>
-        <span>협회소개</span>
-      </a>
-      <a class="card" href="#counsel" aria-label="개인상담">
-        <i class="fa-solid fa-heart"></i>
-        <span>개인상담</span>
-      </a>
-      <a class="card" href="#qual" aria-label="자격/연수">
-        <i class="fa-solid fa-book"></i>
-        <span>자격/연수</span>
-      </a>
-      <a class="card" href="#apply" aria-label="자격증 신청">
-        <i class="fa-solid fa-id-card"></i>
-        <span>자격증 신청</span>
-      </a>
-      <a class="card" href="#resources" aria-label="자료실">
-        <i class="fa-solid fa-folder-open"></i>
-        <span>자료실</span>
-      </a>
-    </section>
-
-    <!-- Intro tiles -->
-    <section class="grid-2" id="about">
-      <article class="tile">
-        <div class="media"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" alt="협회 업무 이미지"/></div>
-        <div class="body">
-          <h3>협회소개</h3>
-          <p>IMPRO 오행심리상담협회는 오행 기반 심리상담과 교육을 통해 개인의 회복과 성장을 돕습니다. 지역/기관과 연계하여 전문 인력을 양성하고 다양한 공익 활동을 전개합니다.</p>
-          <p><a class="btn outline" href="#about-detail">자세히 보기</a></p>
-        </div>
-      </article>
-      <article class="tile">
-        <div class="media"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="자유와 회복 이미지"/></div>
-        <div class="body">
-          <h3>치유와 회복의 여정</h3>
-          <p>과학적 프로세스와 전통 지혜의 조화로 삶의 균형을 되찾는 여정을 함께합니다.</p>
-          <p><a class="btn outline" href="#programs">프로그램 보기</a></p>
-        </div>
-      </article>
-    </section>
-
-    <!-- Boards -->
-    <section class="boards" id="board" aria-label="게시판 미리보기">
-      <div class="board" aria-labelledby="b1">
-        <h4 id="b1">공지사항</h4>
-        <ul>
-          <li><a href="#">[공지] 10기 전문가 과정 모집</a><time datetime="2025-09-01">2025.09.01</time></li>
-          <li><a href="#">하반기 세미나 일정 안내</a><time datetime="2025-08-18">2025.08.18</time></li>
-          <li><a href="#">개인정보 처리방침 개정</a><time datetime="2025-08-01">2025.08.01</time></li>
-          <li><a href="#">협회 소식 구독 안내</a><time datetime="2025-07-15">2025.07.15</time></li>
-        </ul>
-      </div>
-      <div class="board" aria-labelledby="b2">
-        <h4 id="b2">보도자료</h4>
-        <ul>
-          <li><a href="#">지역 평생교육센터와 업무협약 체결</a><time datetime="2025-08-28">2025.08.28</time></li>
-          <li><a href="#">기업 심리복지 컨설팅 론칭</a><time datetime="2025-08-05">2025.08.05</time></li>
-          <li><a href="#">청소년 정서지원 프로그램 성과</a><time datetime="2025-07-20">2025.07.20</time></li>
-          <li><a href="#">IMPRO 오행 연구 성과 발표</a><time datetime="2025-07-01">2025.07.01</time></li>
-        </ul>
-      </div>
-      <div class="board" aria-labelledby="b3">
-        <h4 id="b3">협회뉴스</h4>
-        <ul>
-          <li><a href="#">회원 인터뷰: 현장의 목소리</a><time datetime="2025-09-03">2025.09.03</time></li>
-          <li><a href="#">자격 갱신 Q&A</a><time datetime="2025-08-25">2025.08.25</time></li>
-          <li><a href="#">상담사 윤리 가이드 업데이트</a><time datetime="2025-08-10">2025.08.10</time></li>
-          <li><a href="#">교육 후기 모음</a><time datetime="2025-07-26">2025.07.26</time></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CTA Banner -->
-    <section class="cta" id="counsel" aria-label="상담안내">
-      <div class="left">
-        <h3>상담예약·문의</h3>
-        <p>상담은 사전 예약제로 운영됩니다. 전화 또는 온라인으로 문의해 주세요.</p>
-        <div class="phone"><i class="fa-solid fa-phone"></i> 02-584-8730</div>
-      </div>
-      <div class="right" role="img" aria-label="함께하는 사람들의 이미지"></div>
-    </section>
-
-    <!-- Partners -->
-    <section class="partners" aria-label="연계기관">
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+1" alt="파트너 1"/></div>
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+2" alt="파트너 2"/></div>
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+3" alt="파트너 3"/></div>
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+4" alt="파트너 4"/></div>
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+5" alt="파트너 5"/></div>
-      <div class="p"><img src="https://dummyimage.com/220x60/ffffff/7a7a7a&text=Partner+6" alt="파트너 6"/></div>
-    </section>
-  </main>
-
-  <footer>
+  <!-- 3. Concept (I, M, P, R, O) -->
+  <section class="bg-gray" aria-label="IMPRO 콘셉트 소개">
     <div class="wrap">
-      <div class="foot-top">
-        <img src="https://dummyimage.com/110x36/6f3cac/ffffff&text=IMPRO" alt="IMPRO 푸터 로고"/>
-        <div>
-          <strong>IMPRO 오행심리상담협회</strong><br/>
-          (우) 00000 부산광역시 ○○구 ○○로 00, 3층 · 대표 000 · Tel. 02-584-8730
+      <h2 class="section-title">나를 이해하는 5가지 욕구의 거울, IMPRO</h2>
+      <div class="concept-grid">
+        <div class="concept-item">
+          <div class="concept-icon">I</div>
+          <div class="concept-title">I Type</div>
+          <div class="concept-keyword">독립과 주도성</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-icon">M</div>
+          <div class="concept-title">M Type</div>
+          <div class="concept-keyword">성장과 성취</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-icon">P</div>
+          <div class="concept-title">P Type</div>
+          <div class="concept-keyword">안정과 평화</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-icon">R</div>
+          <div class="concept-title">R Type</div>
+          <div class="concept-keyword">관계와 소통</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-icon">O</div>
+          <div class="concept-title">O Type</div>
+          <div class="concept-keyword">질서와 규범</div>
         </div>
       </div>
-      <div class="foot-bottom">© <span id="y"></span> IMPRO Ohaeng Psychology Counseling Association. All rights reserved.</div>
+    </div>
+  </section>
+
+  <!-- 4. Media (YouTube Gallery) -->
+  <section aria-label="미디어 갤러리">
+    <div class="wrap">
+      <h2 class="section-title">OHAENG LAB | 아엠프로가 전하는 심리와 관계 이야기</h2>
+      <p class="section-desc">오행심리학으로 풀어보는 일상 속 인간관계와 자아 탐구</p>
+
+      <div class="media-grid">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="유튜브 썸네일 1">
+            <div class="media-play"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-thumb">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=800&auto=format&fit=crop" alt="유튜브 썸네일 2">
+            <div class="media-play"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-thumb">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800&auto=format&fit=crop" alt="유튜브 썸네일 3">
+            <div class="media-play"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="media-card">
+          <div class="media-thumb">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953eb1b5ce?q=80&w=800&auto=format&fit=crop" alt="유튜브 썸네일 4">
+            <div class="media-play"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Modules (4 Service Cards) -->
+  <section class="bg-gray" aria-label="서비스 솔루션">
+    <div class="wrap">
+      <h2 class="section-title">당신의 니즈에 맞춘 4가지 솔루션</h2>
+
+      <div class="modules-grid">
+        <div class="module-card" id="edu">
+          <i class="fa-solid fa-laptop-file module-icon"></i>
+          <h3 class="module-title">교육 과정</h3>
+          <p class="module-desc">나를 채우는 오행심리 온라인 클래스</p>
+        </div>
+
+        <div class="module-card" id="counsel">
+          <i class="fa-solid fa-user-doctor module-icon"></i>
+          <h3 class="module-title">심리 상담</h3>
+          <p class="module-desc">1:1 맞춤형 관계/진로 컨설팅</p>
+        </div>
+
+        <div class="module-card" id="cert">
+          <i class="fa-solid fa-certificate module-icon"></i>
+          <h3 class="module-title">자격증 과정</h3>
+          <p class="module-desc">전문 상담사 양성 프로그램</p>
+        </div>
+
+        <div class="module-card" id="sw">
+          <div class="badge">Coming Soon</div>
+          <i class="fa-solid fa-desktop module-icon"></i>
+          <h3 class="module-title">S/W 플랫폼</h3>
+          <p class="module-desc">오행심리 진단 솔루션</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="#">이용약관</a>
+        <a href="#">개인정보처리방침</a>
+      </div>
+      <div class="footer-info">
+        <strong>IMPRO 오행심리상담협회</strong><br/>
+        부산광역시 기장군 ○○로 00, 3층<br/>
+        Tel. 02-000-0000 | Email: contact@impro.org<br/><br/>
+        © <span id="year"></span> IMPRO Ohaeng Psychology Counseling Association. All rights reserved.
+      </div>
     </div>
   </footer>
 
   <script>
-    // 연도 자동
-    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
